@@ -9,6 +9,9 @@ import CarpanterPage from './pages/carpanterpage';
 import AcrepairPage from './pages/carepairpage';
 import SalonPage from './pages/salonpage';
 import Bookingpage from './pages/bookingpage';
+import Profilepage from './pages/profilepage';
+import Servicepage from './pages/servicepage';
+import Authpage from './pages/authpage';
 
 function App() {
   return (
@@ -23,6 +26,9 @@ function App() {
       <Route path='/acrepair' element={<AcrepairPage/>}/>
       <Route path='/salon' element={<SalonPage/>}/>
       <Route path='/booking' element={<Bookingpage/>}/>
+      <Route path='/profile' element={<Profilepage/>}/>
+      <Route path='/service' element={<Servicepage/>}/>
+      <Route path='/auth' element={<Authpage/>}/>
     </Routes>
     </BrowserRouter>
    

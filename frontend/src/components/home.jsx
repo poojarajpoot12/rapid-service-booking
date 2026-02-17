@@ -7,7 +7,8 @@ import CleanerPage from "../pages/cleanerpage";
 import CarpanterPage from "../pages/carpanterpage";
 import AcrepairPage from "../pages/carepairpage";
 import SalonPage from "../pages/salonpage";
-import { Navigate } from "react-router-dom";
+
+import { useNavigate } from "react-router-dom"; // ✅ Correct Hook Import
 
 const services = [
   { name: "Electrician", img: "/images/electrician.jpg" },
@@ -28,6 +29,8 @@ const categories = [
 const Home = () => {
   const [selectedService, setSelectedService] = useState(null);
 
+  const navigate = useNavigate(); // ✅ Navigation Function
+
   return (
     <div className="home-page">
       {/* ✅ Top Navbar */}
@@ -35,13 +38,17 @@ const Home = () => {
         <h2 className="nav-logo">RAPID SERVICES</h2>
 
         <ul className="nav-links">
-          <li onClick={()=>Navigate("/")}>Home</li>
-          <li onClick={()=>Navigate('/booking')}>Bookings</li>
-          <li>Services</li>
-          <li>Profile</li>
+          {/* ✅ Fixed Navigation */}
+          <li onClick={() => navigate("/")}>Home</li>
+
+          <li onClick={() => navigate("/booking")}>Bookings</li>
+
+          <li onClick={() => navigate("/service")}>Services</li>
+
+          <li onClick={() => navigate("/profile")}>Profile</li>
         </ul>
 
-        <button className="nav-btn">Login</button>
+        <button className="nav-btn" onClick={()=> navigate('/auth')}>Login</button>
       </nav>
 
       {/* ✅ Main Content */}
@@ -86,7 +93,8 @@ const Home = () => {
             <p>On your first booking</p>
           </div>
 
-          <button>Book Now</button>
+          {/* ✅ Booking Button Navigation */}
+          <button onClick={() => navigate("/booking")}>Book Now</button>
         </section>
 
         {/* ✅ Categories */}
